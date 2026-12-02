@@ -3,35 +3,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>He perdido tanto · Albastián &amp; Alelí Prada</title>
 <style>
-:root{color-scheme:light dark;--bg:#faf6ef;--fg:#2a2118;--ac:#b5562b;--card:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#1c1712;--fg:#f3ebdd;--ac:#e0875a;--card:#2a231b}}
+:root{color-scheme:light dark;--bg:#faf6ef;--fg:#2a2118;--ac:#b5562b;--card:#fff;--err:#c0392b}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1712;--fg:#f3ebdd;--ac:#e0875a;--card:#2a231b;--err:#ff8a7a}}
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--fg);font-family:Georgia,serif}
-main{background:var(--card);padding:2rem;border-radius:16px;max-width:380px;width:88%;text-align:center;box-shadow:0 8px 30px #0002}
-h1{margin:.2rem 0;font-size:1.6rem} p{opacity:.8}
-input{width:100%;box-sizing:border-box;padding:.8rem;font-size:1.2rem;letter-spacing:.15em;text-align:center;text-transform:uppercase;border:2px solid var(--ac);border-radius:10px;background:transparent;color:inherit}
-button,a.btn{display:inline-block;margin-top:1rem;padding:.8rem 1.6rem;font-size:1rem;border:0;border-radius:10px;background:var(--ac);color:#fff;text-decoration:none;cursor:pointer}
+main{background:var(--card);padding:1.2rem;border-radius:16px;max-width:400px;width:90%;text-align:center;box-shadow:0 8px 30px #0003}
+.cover{width:100%;aspect-ratio:1;border-radius:12px;object-fit:cover;display:block;background:linear-gradient(135deg,var(--ac),#3a2a1c)}
+small{display:block;margin-top:1rem;letter-spacing:.2em;opacity:.7}
+h1{margin:.3rem 0 1rem;font-size:1.6rem}
+.row{display:flex;gap:.5rem}
+input{flex:1;min-width:0;box-sizing:border-box;padding:.8rem;font-size:1.05rem;letter-spacing:.12em;text-align:center;text-transform:uppercase;border:2px solid var(--ac);border-radius:10px;background:transparent;color:inherit}
+button{padding:.8rem 1.1rem;font-size:1rem;border:0;border-radius:10px;background:var(--ac);color:#fff;cursor:pointer;white-space:nowrap}
 #msg{min-height:1.4rem;margin-top:.8rem}
+#msg.err{color:var(--err)}
 </style></head><body><main>
-<p>ALBASTIÁN · ALELÍ PRADA</p>
-<h1 id="t">He perdido tanto</h1>
-<p>Ingresa tu código para descargar</p>
-<input id="c" placeholder="XXXX-XXXX" maxlength="9" autocomplete="off">
-<button id="b">Canjear</button>
+<img class="cover" src="portada.jpg" alt="Portada de He perdido tanto" onerror="this.removeAttribute('src')">
+<small>ALBASTIÁN · ALELÍ PRADA</small>
+<h1>He perdido tanto</h1>
+<div class="row">
+<input id="c" placeholder="Insertar código" maxlength="9" autocomplete="off">
+<button id="b">Descargar</button>
+</div>
 <div id="msg"></div>
 </main>
 <script>
-// === EDITA ESTO ===
-const FILE_ID="PEGA_AQUI_EL_ID_DE_DRIVE";
+const FILE_ID="16GR7vzjKLnaPqVipbZ_E1JLEzngXjdUA";
 const SALT="albastian-v1";
-// ==================
 const HASHES=new Set(['8636ece843566e1082ccac4909b39e27d4a31f64f9eaa6dc9256c9131706c2eb', '50aab897f956034e8b090ca259e89a989d1096115f75499532714c92ae5f9725', '9260d32449d687decc14c7aeb7d257dceaa1ddfaaea683328cf678a291eea03f', '9c6625b130144892dbd665d8aac69c26132f58de4418d13ad5f2bd7b7cf0266c', '83f6f60edcc44901f124ae857e962ca0b333e13de89fff3e19061809853a3f07', '73b96d24f18ec7094d249f909d612d3e0bc041c2e2567e6d301ccf3e68b38df9', 'ec008ae353c5e62c302bcd3414b402acd2086af1cac0468ea1be8639f6157316', '8c5a8d9ba3bf491e02b8d409226843a8e33bf5ca3588f55f99617a2029fd70df', '77850daeec760872419be8069a7a63948489fa599db6613b085e9d2c417b3e19', 'd0fd4343217259ef1394f41e03d8a991e493a62ccb647d33f0b3d69770a6909f', 'd43de1c4aa575301f7d1289def6124694e5c9145688fdb8ca4ebee740bccccd8', 'd747abd76890ce0850055ccfcbf5ba92a43cf53b17049cd79673b88be62a8775', 'b1921520a0843e211e9109fca7d60f0fde2fb08da075c9177f4ae1b80675764b', '33bf9a958e63d56e4e7d3d726caaf67fc76930fff8798025ed8a64a4531bfc88', 'a7868487943fb7eb20c9861d9221638771bde2b5cefc9173a76de1b120116942', '58274926443078c2b216b9323aed8edfb7ae847fae6899706f4196c924f72a77', '2fb838c900d40b4c9ef4590d8a8f7578791ca0c2da42c6405251d2e0d45e782e', 'bccac41f5f53550d829fdf0aa45d21b0f5257f8a9169d07092721b8d083a18c5', '5fd70dde0ad60461c661cd7df51a84edf044fda19219c20de5f6d13ce549a5d0', '2560dc5bd6a3db6c7da12cd3740ced164bd60d2724a7011c27bd2f8074c45bce', 'a781f58c4af29bede58bf8ad234b5ac2d7ddb1289a3ac7ed4ef1b06e2ce97cbf', '89ccfbff100052c5b76098972a4b3db4dc74f24699ec26e5a29ef15079e43d39', 'e4dcd6e2aa6d923376f5f763775f0266ac199f9e6626e8acec301c5765a2d6d3', '8bda0cbc3ff25ae796c33089ad5e9c605898e41a62897cd29a3c87f34391b612', 'acba0b997c212379581f13b9e76beafa759392615c9134bb7ba14c93917c7f44', '8b00709d02926d25f7ee2ceba7ae26e977922a5438be870873ee16579314faf3', 'c5a6de0e0b673a0a210cd9373c57d8a71a684f7b6d019b04e242241c6264a881', 'dd8f6b4bb07a2e1415901e890b197d2bd8b7d75ec4051ddb9655a577c33ff3e6', '26673c6e1b3b8b25a7939e8b5d68b694475f74acb176bd5990425a5084ccd12b', 'd9141232ac8e10878db74952475bb2891c817fc6a967698a69bb1c984f4275cb', '24afdf119c968bda8edf91f9f2e495f81c0c70c3372f7f79dd8ad21342c0d44e', '3a2547d6150f5f6adf2b7fd7094796f3eb28bf11103e0d2cb4cdc396aab1e3fe', '2b4b6e80a4a2ca33e645c66d8bfce5390e338a6f06df677ea7d4b845f0461681', '814da6f19d11700211573626c58c7b163fcb35fa6923f8adbe7d29628841e197', 'b54be6610f3fd5e507474f531cbf2361c330ce54d2df0e53ea44168be3bf579d', '84e62dfce91375258c4ba5b7aeb4fcf2e83b944197af6b170a91947fd50639a0', '49bcf4e367a1648886f334e000d275b4644499fac927eefdc9538663aab34d73', 'e62f146b218a5c8cd5df220e8aff4e4bac040810d4f3f0cf735d5aba514fbe35', '90608993c23174b99b40c6b6483c7e85a4d9465dd97604da2aec46b784a6b109', '1fc73fae723e65ad1e31590cd9d90a50250caa7e8cde770333c11f911db6cede']);
 async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 async function go(){
   const code=document.getElementById("c").value.toUpperCase().replace(/[^A-Z0-9]/g,"");
   const m=document.getElementById("msg");
   if(HASHES.has(await sha(SALT+code))){
-    m.innerHTML='¡Código válido! 🎶<br><a class="btn" href="https://drive.google.com/uc?export=download&id='+FILE_ID+'">Descargar canción</a>';
-  }else{m.textContent="Código no válido. Revisa e intenta de nuevo."}
+    m.className="";m.textContent="¡Gracias! Tu descarga está comenzando 🎶";
+    window.location.href="https://drive.google.com/uc?export=download&id="+FILE_ID;
+  }else{m.className="err";m.textContent="Código no válido"}
 }
 document.getElementById("b").onclick=go;
 document.getElementById("c").onkeydown=e=>{if(e.key==="Enter")go()};
